@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Студия маникюра «Миндаль», Алматы (демо-проект)</title>
+<meta name="description" content="Демонстрационный сайт вымышленной студии маникюра: услуги и цены, запись в WhatsApp, адрес.">
+<meta name="robots" content="noindex">
+<style>
+@font-face{font-family:"Prata";font-weight:400;font-display:swap;src:url(../../assets/fonts/prata-cyrillic-400-normal.woff2) format("woff2");unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Prata";font-weight:400;font-display:swap;src:url(../../assets/fonts/prata-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:"Manrope";font-weight:400;font-display:swap;src:url(../../assets/fonts/manrope-cyrillic-400-normal.woff2) format("woff2");unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Manrope";font-weight:400;font-display:swap;src:url(../../assets/fonts/manrope-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20B8}
+@font-face{font-family:"Manrope";font-weight:600;font-display:swap;src:url(../../assets/fonts/manrope-cyrillic-600-normal.woff2) format("woff2");unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Manrope";font-weight:600;font-display:swap;src:url(../../assets/fonts/manrope-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20B8}
+
+:root{
+  --milk:#F3ECE8;     /* фон: молочный с розовым */
+  --ink:#3B1F33;      /* сливовый текст */
+  --soft:#7A6170;     /* второстепенный текст */
+  --line:#DCCBC6;
+  --polish:#B3283C;   /* текущий «лак», меняется кнопками */
+  --on-polish:#fff;   /* цвет текста на лаке */
+  --display:"Prata",Georgia,serif;
+  --text:"Manrope",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+body{background:var(--milk);color:var(--ink);font:400 17px/1.65 var(--text);-webkit-font-smoothing:antialiased;transition:background-color .4s}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+
+.demo-note{background:var(--ink);color:var(--milk);font-size:14px;text-align:center;padding:8px 16px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+
+.top{display:flex;justify-content:space-between;align-items:center;padding:22px 0}
+.logo{font:400 26px/1 var(--display);text-decoration:none}
+.top a.book{font-weight:600;font-size:15px}
+
+/* ---------- Первый экран ---------- */
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:56px;align-items:center;padding:24px 0 96px}
+.hero h1{font:400 clamp(40px,5.4vw,72px)/1.05 var(--display);letter-spacing:-.01em;margin-bottom:22px}
+.hero .lede{font-size:19px;color:var(--soft);max-width:36ch;margin-bottom:34px}
+.try{font-size:15px;margin-bottom:12px}
+.swatches{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:12px}
+.swatch{width:46px;height:64px;border-radius:50% 50% 46% 46% / 62% 62% 38% 38%;border:2px solid rgba(59,31,51,.15);cursor:pointer;
+  background:var(--c);transition:transform .2s}
+.swatch:hover{transform:translateY(-3px)}
+.swatch[aria-pressed="true"]{outline:2px solid var(--ink);outline-offset:4px}
+.shade-name{font-size:14px;color:var(--soft);min-height:1.6em;margin-bottom:30px}
+.btn{display:inline-block;font:600 16px/1 var(--text);padding:18px 26px;border-radius:999px;text-decoration:none;
+  background:var(--polish);color:var(--on-polish);transition:background-color .4s,color .4s}
+.btn:hover{filter:brightness(.92)}
+.btn-ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+
+.almond{position:relative;aspect-ratio:3/4;border-radius:50% 50% 46% 46% / 60% 60% 40% 40%;overflow:hidden;background:var(--polish);transition:background-color .4s}
+.almond img{width:100%;height:100%;object-fit:cover;mix-blend-mode:multiply;opacity:.92}
+
+/* ---------- Цены ---------- */
+h2{font:400 clamp(30px,3.6vw,44px)/1.15 var(--display);margin-bottom:14px}
+.section{padding-bottom:96px}
+.intro{color:var(--soft);max-width:56ch;margin-bottom:34px}
+.prices{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:48px;align-items:start}
+.price-list{border-top:1px solid var(--ink)}
+.item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 24px;padding:18px 0;border-bottom:1px solid var(--line)}
+.item h3{font:600 18px/1.3 var(--text)}
+.item .sum{font:400 22px/1.2 var(--display);white-space:nowrap}
+.item p{grid-column:1/-1;color:var(--soft);font-size:15px}
+.side-photo{border-radius:200px 200px 24px 24px;overflow:hidden}
+
+/* ---------- Запись: это последовательность шагов ---------- */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;counter-reset:s;list-style:none;padding:0}
+.steps li{counter-increment:s;padding-top:18px;border-top:2px solid var(--polish);transition:border-color .4s}
+.steps li::before{content:counter(s);font:400 40px/1 var(--display);display:block;margin-bottom:10px;color:var(--polish);transition:color .4s}
+.steps h3{font:600 18px/1.3 var(--text);margin-bottom:6px}
+.steps p{color:var(--soft);font-size:16px}
+
+/* ---------- Адрес ---------- */
+.visit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
+.visit img{border-radius:24px}
+.visit dl{display:grid;grid-template-columns:auto 1fr;gap:6px 20px;margin:18px 0 28px}
+.visit dt{color:var(--soft)}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px}
+
+details{border-bottom:1px solid var(--line);padding:16px 0}
+details summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:16px}
+details summary::after{content:"+";font:400 24px/1 var(--display)}
+details[open] summary::after{content:"−"}
+details p{color:var(--soft);margin-top:10px;max-width:60ch}
+
+footer{padding:40px 0 56px;font-size:14px;color:var(--soft);display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;border-top:1px solid var(--line)}
+
+@media (max-width:860px){
+  .hero{grid-template-columns:1fr;gap:36px;padding-bottom:72px}
+  .almond{max-width:320px;margin:0 auto;order:-1}
+  .prices,.visit{grid-template-columns:minmax(0,1fr);gap:32px}
+  .side-photo{max-width:min(360px,100%)}
+  .steps{grid-template-columns:1fr;gap:24px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"NailSalon","name":"Миндаль (демо)","address":{"@type":"PostalAddress","addressLocality":"Алматы","streetAddress":"пр. Примерный, 12"},"openingHours":"Mo-Su 10:00-21:00","priceRange":"₸₸"}
+</script>
+</head>
+<body>
+<p class="demo-note">Демо-проект студии: салон вымышленный, телефон и адрес ненастоящие. <a href="../../" style="color:inherit">Вернуться в портфолио</a></p>
+
+<div class="wrap">
+  <header class="top">
+    <a class="logo" href="#">Миндаль</a>
+    <a class="book" href="#visit">Записаться</a>
+  </header>
+
+  <section class="hero" aria-labelledby="h1">
+    <div>
+      <h1 id="h1">Маникюр, который держится три недели</h1>
+      <p class="lede">Аппаратный маникюр и покрытие гель-лаком в Алматы. Стерильные инструменты из крафт-пакета, вскрываем при вас.</p>
+      <p class="try" id="try-label">Примерьте оттенок — сайт перекрасится:</p>
+      <div class="swatches" role="group" aria-labelledby="try-label">
+        <button class="swatch" style="--c:#B3283C" data-c="#B3283C" data-on="#fff" data-name="Вишня — классический красный" aria-label="Вишня" aria-pressed="true"></button>
+        <button class="swatch" style="--c:#6E2A55" data-c="#6E2A55" data-on="#fff" data-name="Слива — глубокий фиолетовый" aria-label="Слива" aria-pressed="false"></button>
+        <button class="swatch" style="--c:#E8A3B4" data-c="#E8A3B4" data-on="#3B1F33" data-name="Пион — светло-розовый" aria-label="Пион" aria-pressed="false"></button>
+        <button class="swatch" style="--c:#D9B3A0" data-c="#D9B3A0" data-on="#3B1F33" data-name="Нюд — бежевый, на каждый день" aria-label="Нюд" aria-pressed="false"></button>
+        <button class="swatch" style="--c:#2F3B4A" data-c="#2F3B4A" data-on="#fff" data-name="Графит — тёмно-серый" aria-label="Графит" aria-pressed="false"></button>
+      </div>
+      <p class="shade-name" aria-live="polite">Вишня — классический красный</p>
+      <a class="btn" href="#visit">Записаться в WhatsApp</a>
+    </div>
+    <div class="almond">
+      <img src="img/bottles.webp" width="1344" height="768" alt="Флаконы лака нюдовых, розовых и сливовых оттенков на мраморе">
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="h-prices">
+    <h2 id="h-prices">Услуги и цены</h2>
+    <p class="intro">Цены за всё, без доплат за снятие нашего покрытия. Время указано примерно.</p>
+    <div class="prices">
+      <div class="price-list">
+        <div class="item"><h3>Маникюр без покрытия</h3><span class="sum">5 000 ₸</span><p>Аппаратный или комбинированный, 60 минут</p></div>
+        <div class="item"><h3>Маникюр + гель-лак</h3><span class="sum">8 000 ₸</span><p>Один цвет, снятие нашего покрытия включено, 1 ч 40 мин</p></div>
+        <div class="item"><h3>Френч или дизайн на все ногти</h3><span class="sum">+2 000 ₸</span><p>К маникюру с покрытием</p></div>
+        <div class="item"><h3>Наращивание, форма «миндаль»</h3><span class="sum">14 000 ₸</span><p>Длина до 2, 2 ч 30 мин</p></div>
+        <div class="item"><h3>Педикюр + гель-лак</h3><span class="sum">11 000 ₸</span><p>Аппаратный, 1 ч 30 мин</p></div>
+      </div>
+      <img class="side-photo" src="img/tools.webp" width="1024" height="1024" loading="lazy" alt="Инструменты для маникюра, масло для кутикулы и сухие цветы на льняной ткани">
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="h-steps">
+    <h2 id="h-steps">Как записаться</h2>
+    <ol class="steps">
+      <li><h3>Напишите в WhatsApp</h3><p>Укажите услугу и удобный день. Отвечаем с 9:00 до 21:00.</p></li>
+      <li><h3>Выберите время</h3><p>Предложим свободные окна и пришлём напоминание за день до визита.</p></li>
+      <li><h3>Приходите</h3><p>Чай или кофе пока сохнет покрытие. Оплата картой или переводом.</p></li>
+    </ol>
+  </section>
+
+  <section class="section" id="visit" aria-labelledby="h-visit">
+    <div class="visit">
+      <img src="img/studio.webp" width="1344" height="768" loading="lazy" alt="Светлый зал студии маникюра с розовыми креслами и растениями">
+      <div>
+        <h2 id="h-visit">Приходите в студию</h2>
+        <dl>
+          <dt>Адрес</dt><dd>Алматы, пр. Примерный, 12, 2 этаж</dd>
+          <dt>Каждый день</dt><dd>10:00–21:00</dd>
+          <dt>Мест в зале</dt><dd>4 мастера, можно прийти с подругой</dd>
+        </dl>
+        <div class="cta-row">
+          <a class="btn" href="#" aria-disabled="true" title="В демо-версии ссылка отключена">Записаться в WhatsApp</a>
+          <a class="btn btn-ghost" href="#" aria-disabled="true" title="В демо-версии ссылка отключена">Открыть в 2ГИС</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="h-faq">
+    <h2 id="h-faq">Частые вопросы</h2>
+    <details><summary>Что, если покрытие отколется?</summary><p>Если скол появился в течение 7 дней, исправим бесплатно. Напишите нам и пришлите фото.</p></details>
+    <details><summary>Как вы обрабатываете инструменты?</summary><p>Мойка, дезинфекция и стерилизация в сухожаре. Инструменты хранятся в запечатанных крафт-пакетах, открываем при вас.</p></details>
+    <details><summary>Можно прийти со своим дизайном?</summary><p>Да, пришлите картинку при записи — скажем, сколько времени займёт и сколько будет стоить.</p></details>
+  </section>
+
+  <footer>
+    <span>«Миндаль» — демо-проект, салон вымышленный</span>
+    <span>Сайт сделан в AI-студии · <a href="../../">портфолио</a></span>
+  </footer>
+</div>
+
+<script>
+document.querySelectorAll('.swatch').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var root = document.documentElement.style;
+    root.setProperty('--polish', b.dataset.c);
+    root.setProperty('--on-polish', b.dataset.on);
+    document.querySelectorAll('.swatch').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+    document.querySelector('.shade-name').textContent = b.dataset.name;
+  });
+});
+</script>
+</body>
+</html>

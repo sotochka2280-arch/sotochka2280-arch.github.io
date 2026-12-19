@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>«Сорок зёрен» — кофейня и обжарка в Астане (демо-проект)</title>
+<meta name="description" content="Демонстрационный сайт вымышленной кофейни: свежая обжарка, меню с ценами, адрес и запись через WhatsApp.">
+<meta name="robots" content="noindex">
+<link rel="preload" href="../../assets/fonts/unbounded-cyrillic-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Unbounded";font-weight:500;font-display:swap;src:url(../../assets/fonts/unbounded-cyrillic-500-normal.woff2) format("woff2");unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Unbounded";font-weight:500;font-display:swap;src:url(../../assets/fonts/unbounded-latin-500-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20B8}
+@font-face{font-family:"Unbounded";font-weight:700;font-display:swap;src:url(../../assets/fonts/unbounded-cyrillic-700-normal.woff2) format("woff2");unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Unbounded";font-weight:700;font-display:swap;src:url(../../assets/fonts/unbounded-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20B8}
+@font-face{font-family:"Golos";font-weight:400;font-display:swap;src:url(../../assets/fonts/golos-text-cyrillic-400-normal.woff2) format("woff2");unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Golos";font-weight:400;font-display:swap;src:url(../../assets/fonts/golos-text-cyrillic-ext-400-normal.woff2) format("woff2");unicode-range:U+0460-052F,U+1C80-1C88,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
+@font-face{font-family:"Golos";font-weight:400;font-display:swap;src:url(../../assets/fonts/golos-text-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20B8}
+@font-face{font-family:"Golos";font-weight:600;font-display:swap;src:url(../../assets/fonts/golos-text-cyrillic-600-normal.woff2) format("woff2");unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Golos";font-weight:600;font-display:swap;src:url(../../assets/fonts/golos-text-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20B8}
+
+:root{
+  --kraft:#C9A87C;      /* бумажный пакет */
+  --kraft-dark:#A8865A;
+  --ink:#231A14;        /* обжарка «эспрессо» */
+  --stamp:#24418F;      /* синий штамп на пакете */
+  --paper:#F6F1E8;      /* этикетка */
+  --roast:#6B3A1E;      /* шкала обжарки */
+  --display:"Unbounded",system-ui,sans-serif;
+  --text:"Golos",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--kraft);color:var(--ink);font:400 17px/1.6 var(--text);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--stamp);outline-offset:3px}
+
+.demo-note{background:var(--ink);color:var(--paper);font-size:14px;text-align:center;padding:8px 16px}
+.demo-note a{color:var(--paper)}
+
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+
+/* ---------- Шапка ---------- */
+.top{display:flex;justify-content:space-between;align-items:center;padding:20px 0}
+.logo{font:700 18px/1 var(--display);letter-spacing:-.01em;text-decoration:none}
+.top nav{display:flex;gap:22px;font-size:15px}
+.top nav a{text-decoration:none;border-bottom:1px solid transparent}
+.top nav a:hover{border-color:var(--ink)}
+
+/* ---------- Первый экран: этикетка пакета ---------- */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:0;margin:12px 0 72px;
+  border:2px solid var(--ink);background:var(--paper);overflow:clip}
+.label{padding:40px 40px 36px;display:flex;flex-direction:column;gap:22px;position:relative}
+.label h1{font:700 clamp(36px,4.4vw,64px)/.98 var(--display);letter-spacing:-.03em;overflow-wrap:break-word}
+.label .lede{font-size:19px;max-width:30ch}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;font-size:15px;border-top:2px solid var(--ink);padding-top:16px}
+.facts dt{color:var(--roast)}
+.facts dd{font-weight:600}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:auto}
+.btn{display:inline-block;font:600 16px/1 var(--text);padding:16px 22px;text-decoration:none;border:2px solid var(--ink)}
+.btn-main{background:var(--stamp);border-color:var(--stamp);color:#fff}
+.btn-main:hover{background:#1a3270}
+.btn-line:hover{background:var(--ink);color:var(--paper)}
+.hero-photo{position:relative;border-left:2px solid var(--ink);min-height:420px}
+.hero-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+
+.stamp{position:absolute;right:-104px;top:28px;width:132px;height:132px;color:var(--stamp);z-index:2;overflow:hidden;transform:rotate(-14deg);
+  animation:stamp .5s cubic-bezier(.2,.9,.3,1.3) .3s both}
+@keyframes stamp{from{transform:rotate(-14deg) scale(1.8);opacity:0}to{transform:rotate(-14deg) scale(1);opacity:1}}
+@media (prefers-reduced-motion:reduce){.stamp{animation:none}}
+
+/* ---------- Сорта ---------- */
+h2{font:700 clamp(28px,3.6vw,40px)/1.1 var(--display);letter-spacing:-.02em;margin-bottom:12px}
+.section{margin-bottom:88px}
+.section > p{max-width:60ch;margin-bottom:28px}
+.beans{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.bean{background:var(--paper);border:2px solid var(--ink);padding:24px;display:flex;flex-direction:column;gap:10px}
+.bean h3{font:500 21px/1.2 var(--display)}
+.bean .origin{font-size:14px;color:var(--roast)}
+.roastbar{display:flex;align-items:center;gap:10px;font-size:14px}
+.roastbar span{display:flex;gap:4px}
+.roastbar i{width:14px;height:14px;border-radius:50%;border:2px solid var(--roast)}
+.roastbar i.on{background:var(--roast)}
+.bean .price{margin-top:auto;font-weight:600;font-size:18px;border-top:1px dashed var(--ink);padding-top:12px;display:flex;justify-content:space-between}
+
+/* ---------- Меню ---------- */
+.menu{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:start}
+.board{background:var(--ink);color:var(--paper);padding:36px}
+.board h3{font:500 15px/1 var(--display);color:var(--kraft);margin:26px 0 12px}
+.board h3:first-child{margin-top:0}
+.row{display:flex;align-items:baseline;gap:8px;padding:5px 0}
+.row .name{white-space:nowrap}
+.row .dots{flex:1;border-bottom:2px dotted rgba(246,241,232,.35);transform:translateY(-4px)}
+.row .cost{font-weight:600;white-space:nowrap}
+.row small{display:block;color:#bfb3a3;font-size:13px;white-space:normal}
+.menu-photos{display:grid;gap:20px}
+.menu-photos img{border:2px solid var(--ink);aspect-ratio:3/2;object-fit:cover;width:100%}
+
+/* ---------- Место ---------- */
+.place{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);border:2px solid var(--ink);background:var(--paper)}
+.place img{width:100%;height:100%;object-fit:cover;border-right:2px solid var(--ink)}
+.place-info{padding:36px;display:flex;flex-direction:column;gap:18px}
+.hours{display:grid;grid-template-columns:auto 1fr;gap:4px 16px}
+.hours dt{color:var(--roast)}
+
+footer{padding:40px 0 56px;font-size:14px;display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}
+
+/* ---------- Телефон ---------- */
+@media (max-width:860px){
+  .top nav{display:none}
+  .hero{grid-template-columns:1fr}
+  .hero-photo{border-left:0;border-top:2px solid var(--ink);min-height:260px;order:-1}
+  .label{padding:28px 22px}
+  .label h1{font-size:34px}
+  .stamp{right:14px;top:-66px;bottom:auto;width:104px;height:104px}
+  .beans{grid-template-columns:1fr}
+  .menu{grid-template-columns:1fr}
+  .board{padding:26px 20px}
+  .place{grid-template-columns:1fr}
+  .place img{border-right:0;border-bottom:2px solid var(--ink);max-height:280px}
+  .place-info{padding:26px 22px}
+}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"CafeOrCoffeeShop","name":"Сорок зёрен (демо)","servesCuisine":"Кофе","priceRange":"₸₸","address":{"@type":"PostalAddress","addressLocality":"Астана","streetAddress":"ул. Примерная, 40"},"openingHours":"Mo-Su 08:00-22:00"}
+</script>
+</head>
+<body>
+<p class="demo-note">Демо-проект студии: кофейня вымышленная, телефон и адрес ненастоящие. <a href="../../">Вернуться в портфолио</a></p>
+
+<div class="wrap">
+  <header class="top">
+    <a class="logo" href="#">Сорок зёрен</a>
+    <nav aria-label="Разделы">
+      <a href="#coffee">Зерно</a>
+      <a href="#menu">Меню</a>
+      <a href="#place">Как найти</a>
+    </nav>
+  </header>
+
+  <section class="hero" aria-labelledby="h1">
+    <div class="label">
+      <svg class="stamp" viewBox="0 0 132 132" aria-hidden="true">
+        <defs><path id="ring" d="M66 66 m-50 0 a50 50 0 1 1 100 0 a50 50 0 1 1 -100 0"/></defs>
+        <circle cx="66" cy="66" r="62" fill="none" stroke="currentColor" stroke-width="3"/>
+        <circle cx="66" cy="66" r="38" fill="none" stroke="currentColor" stroke-width="1.5"/>
+        <text font-family="Golos, sans-serif" font-size="11" font-weight="600" fill="currentColor" letter-spacing="1.2"><textPath href="#ring">обжарено в астане • каждую среду •</textPath></text>
+        <text x="66" y="62" text-anchor="middle" font-family="Unbounded, sans-serif" font-weight="700" font-size="22" fill="currentColor">40</text>
+        <text x="66" y="80" text-anchor="middle" font-family="Golos, sans-serif" font-size="11" fill="currentColor">зёрен</text>
+      </svg>
+      <h1 id="h1">Кофе, который обжарили в&nbsp;среду</h1>
+      <p class="lede">Обжариваем зерно сами, маленькими партиями, и варим его в кофейне на Примерной. Можно выпить здесь или унести пачку домой.</p>
+      <dl class="facts">
+        <dt>Обжарка</dt><dd>каждую среду, 5 кг</dd>
+        <dt>Открыто</dt><dd>ежедневно, 8:00–22:00</dd>
+        <dt>Адрес</dt><dd>Астана, ул. Примерная, 40</dd>
+      </dl>
+      <div class="cta">
+        <a class="btn btn-main" href="#place">Написать в WhatsApp</a>
+        <a class="btn btn-line" href="#menu">Посмотреть меню</a>
+      </div>
+    </div>
+    <div class="hero-photo">
+      <img src="img/beans.webp" width="1344" height="768" alt="Свежеобжаренные кофейные зёрна высыпаются из крафтового пакета">
+    </div>
+  </section>
+
+  <section class="section" id="coffee" aria-labelledby="h-coffee">
+    <h2 id="h-coffee">Сейчас в зерне</h2>
+    <p>Три сорта на этой неделе. Пачка 250 г, смелем под вашу кофеварку бесплатно.</p>
+    <div class="beans">
+      <article class="bean">
+        <h3>Эфиопия Иргачеффе</h3>
+        <p class="origin">мытая обработка · 1900 м</p>
+        <p>Цветочный, с бергамотом и чёрным чаем. Для воронки и аэропресса.</p>
+        <div class="roastbar" aria-label="Обжарка светлая">Обжарка <span><i class="on"></i><i></i><i></i><i></i><i></i></span></div>
+        <p class="price"><span>250 г</span><span>6 500 ₸</span></p>
+      </article>
+      <article class="bean">
+        <h3>Колумбия Уила</h3>
+        <p class="origin">мытая обработка · 1650 м</p>
+        <p>Карамель, красное яблоко, мягкая кислотность. Хорош в любом способе.</p>
+        <div class="roastbar" aria-label="Обжарка средняя">Обжарка <span><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></div>
+        <p class="price"><span>250 г</span><span>5 800 ₸</span></p>
+      </article>
+      <article class="bean">
+        <h3>Бразилия Серрадо</h3>
+        <p class="origin">натуральная обработка · 1100 м</p>
+        <p>Шоколад и орех, плотное тело. Наша основа для капучино и латте.</p>
+        <div class="roastbar" aria-label="Обжарка тёмная">Обжарка <span><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></div>
+        <p class="price"><span>250 г</span><span>4 900 ₸</span></p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="menu" aria-labelledby="h-menu">
+    <h2 id="h-menu">Меню</h2>
+    <p>Молоко можно заменить на овсяное или миндальное, +300 ₸.</p>
+    <div class="menu">
+      <div class="board">
+        <h3>Эспрессо-бар</h3>
+        <div class="row"><span class="name">Эспрессо</span><span class="dots"></span><span class="cost">800 ₸</span></div>
+        <div class="row"><span class="name">Американо</span><span class="dots"></span><span class="cost">900 ₸</span></div>
+        <div class="row"><span class="name">Капучино 250 мл</span><span class="dots"></span><span class="cost">1 300 ₸</span></div>
+        <div class="row"><span class="name">Флэт уайт</span><span class="dots"></span><span class="cost">1 400 ₸</span></div>
+        <div class="row"><span class="name">Раф с халвой</span><span class="dots"></span><span class="cost">1 600 ₸</span></div>
+        <h3>Фильтр</h3>
+        <div class="row"><span class="name">Воронка V60<small>любой сорт из зерна недели</small></span><span class="dots"></span><span class="cost">1 500 ₸</span></div>
+        <div class="row"><span class="name">Батч-брю</span><span class="dots"></span><span class="cost">900 ₸</span></div>
+        <h3>К кофе</h3>
+        <div class="row"><span class="name">Круассан</span><span class="dots"></span><span class="cost">900 ₸</span></div>
+        <div class="row"><span class="name">Булочка с кардамоном</span><span class="dots"></span><span class="cost">850 ₸</span></div>
+        <div class="row"><span class="name">Чизкейк</span><span class="dots"></span><span class="cost">1 700 ₸</span></div>
+      </div>
+      <div class="menu-photos">
+        <img src="img/cappuccino.webp" width="1024" height="1024" loading="lazy" alt="Капучино с латте-артом на деревянном столе">
+        <img src="img/pastry.webp" width="1024" height="1024" loading="lazy" alt="Круассан на тарелке и чашка чёрного кофе">
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="place" aria-labelledby="h-place">
+    <h2 id="h-place">Как нас найти</h2>
+    <div class="place">
+      <img src="img/interior.webp" width="1344" height="768" loading="lazy" alt="Зал кофейни с ростером для обжарки и растениями">
+      <div class="place-info">
+        <p><strong>Астана, ул. Примерная, 40</strong><br>вход со двора, рядом парковка</p>
+        <dl class="hours">
+          <dt>Пн–Пт</dt><dd>8:00–22:00</dd>
+          <dt>Сб–Вс</dt><dd>9:00–22:00</dd>
+        </dl>
+        <p>Закажите заранее — приготовим к вашему приходу. Пачку зерна можно забрать или заказать доставкой.</p>
+        <div class="cta">
+          <a class="btn btn-main" href="#" aria-disabled="true" title="В демо-версии ссылка отключена">Написать в WhatsApp</a>
+          <a class="btn btn-line" href="#" aria-disabled="true" title="В демо-версии ссылка отключена">Открыть в 2ГИС</a>
+        </div>
+        <p style="font-size:14px">В настоящем сайте здесь будут ваш номер WhatsApp и ссылка на карточку в 2ГИС.</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="wrap">
+  <footer>
+    <span>«Сорок зёрен» — демо-проект, бизнес вымышленный</span>
+    <span>Сайт сделан в AI-студии · <a href="../../">портфолио</a></span>
+  </footer>
+</div>
+</body>
+</html>
