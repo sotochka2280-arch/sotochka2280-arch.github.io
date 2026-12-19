@@ -117,6 +117,7 @@ legend{font:700 18px/1.3 "Manrope";margin-bottom:12px}
       </div>
       <div class="actions">
         <button class="btn" id="copy" type="button" disabled>Скопировать заявку</button>
+        <a class="btn ghost" href="https://t.me/Sotka_Studioo" target="_blank" rel="noopener" style="text-align:center;text-decoration:none">Отправить в Telegram</a>
         <p class="toast" id="toast" role="status"></p>
       </div>
     </aside>
@@ -180,7 +181,7 @@ document.getElementById('copy').addEventListener('click', function () {
   var list = items(), total = list.reduce(function (s, i) { return s + i.sum; }, 0);
   var text = 'Здравствуйте! Хочу заказать:\n' + list.map(function (i) { return '• ' + i.name + ' — ' + fmt(i.sum); }).join('\n') +
     '\nИтого по калькулятору: ' + fmt(total) + '\nМой бизнес: ';
-  var done = function () { document.getElementById('toast').textContent = 'Заявка скопирована — вставьте её в WhatsApp или Telegram'; };
+  var done = function () { document.getElementById('toast').textContent = 'Заявка скопирована — нажмите «Отправить в Telegram» и вставьте её в сообщение'; };
   if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, fallback); else fallback();
   function fallback() {
     var t = document.createElement('textarea'); t.value = text; document.body.appendChild(t); t.select();
